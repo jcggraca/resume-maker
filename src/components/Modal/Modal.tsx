@@ -1,57 +1,58 @@
-import type { ReactNode } from 'react'
-import { X } from 'lucide-react'
-import { useEffect } from 'react'
-import styles from './Modal.module.css'
+import type { ReactNode } from "react";
+import { X } from "lucide-react";
+import { useLayoutEffect, useRef } from "react";
+import messages from "../../i18n/messages";
+import { useFormatMessage } from "../../i18n/useFormatMessage";
+import styles from "./Modal.module.css";
 
 interface ModalProps {
-  isOpen: boolean
-  onClose: () => void
-  children: ReactNode
+  isOpen: boolean;
+  onClose: () => void;
+  children: ReactNode;
 }
 
 export default function Modal({ isOpen, onClose, children }: ModalProps) {
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
+  const t = useFormatMessage();
+  const dialog = useRef<HTMLDialogElement>(null);
 
-    if (isOpen) {
-      document.body.style.overflow = 'hidden'
-      document.addEventListener('keydown', handleKeyDown)
-    }
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    if (!isOpen || !element) return;
+
+    element.showModal();
+    document.documentElement.style.overflow = "hidden";
 
     return () => {
-      document.body.style.overflow = 'auto'
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isOpen, onClose])
+      element.close();
+      document.documentElement.style.overflow = "";
+    };
+  }, [isOpen]);
 
-  if (!isOpen) return null
+  if (!isOpen) return null;
 
   return (
-    <div className={styles.overlay}>
-      <button
-        className={styles.backdropButton}
-        onClick={onClose}
-        aria-label="Close modal"
-        type="button"
-      />
+    <dialog
+      ref={dialog}
+      className={styles.overlay}
+      aria-label={t(messages.previewResume)}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+    >
+      <div className={styles.backdrop} onClick={onClose} aria-hidden="true" />
 
-      <div
-        className={styles.modal}
-        role="dialog"
-        aria-modal="true"
-      >
+      <div className={styles.modal}>
         <button
           type="button"
           className={styles.closeButton}
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t(messages.close)}
         >
           <X size={20} />
         </button>
         {children}
       </div>
-    </div>
-  )
+    </dialog>
+  );
 }

@@ -1,35 +1,31 @@
-import { useCustomizationActions, useFont } from '../../store/customizationStore'
-import { FONTS } from '../../utils/customization'
-import Button from '../ui/Button/Button'
-import styles from './Customization.module.css'
+import {
+  useCustomizationActions,
+  useFont,
+} from "../../store/customizationStore";
+import { FONTS } from "../../utils/customization";
+import styles from "./Customization.module.css";
 
 export default function Font() {
-  const font = useFont()
-  const { setFont } = useCustomizationActions()
+  const font = useFont();
+  const { setFont } = useCustomizationActions();
 
   return (
     <div className={styles.list}>
-      {FONTS.map(item => (
-        <Button
+      {FONTS.map((item) => (
+        <button
           key={item.name}
+          type="button"
           onClick={() => setFont(item.name)}
-          className={`
-                ${styles.card}
-                ${font === item.name && styles.activeCard}
-              `}
-          style={{
-            fontFamily: item.name,
-          }}
+          aria-pressed={font === item.name}
+          className={`${styles.font} ${font === item.name ? styles.active : ""}`}
+          style={{ fontFamily: `'${item.name}'` }}
         >
-          <div style={{
-            fontSize: '18px',
-          }}
-          >
+          <span className={styles.sample} aria-hidden="true">
             Aa
-          </div>
+          </span>
           {item.name}
-        </Button>
+        </button>
       ))}
     </div>
-  )
+  );
 }

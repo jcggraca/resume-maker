@@ -1,0 +1,66 @@
+.root {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  font-size: var(--text-sm);
+  scroll-margin-top: calc(
+    var(--bar-height) + var(--index-height) + var(--space-md)
+  );
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.bar > :first-child {
+  flex: 1 1 14rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.example {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.summary {
+  width: fit-content;
+  padding-block: var(--space-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.summary:hover {
+  text-decoration: underline;
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-md);
+  padding-block: var(--space-xs);
+}
+
+.notice:empty {
+  display: none;
+}
+
+.notice {
+  font-weight: 600;
+}
+
+.privacy {
+  color: var(--color-muted);
+}

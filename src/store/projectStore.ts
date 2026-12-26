@@ -1,69 +1,55 @@
-import type { Project } from '../utils/types'
-import { create } from 'zustand'
-import { createJSONStorage, persist } from 'zustand/middleware'
+import type { Project } from "../utils/types";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { removeOrdered, updateOrdered } from "../utils/order";
 
 interface useProjectState {
-  projects: Project[]
-  addProject: () => void
-  updateProject: (data: Partial<Project>) => void
-  removeProject: (id: string) => void
+  projects: Project[];
+  addProject: () => void;
+  updateProject: (data: Partial<Project>) => void;
+  removeProject: (id: string) => void;
 }
 
-const useProjectStore = create(
+export const useProjectStore = create(
   persist<useProjectState>(
-    set => ({
+    (set) => ({
       projects: [],
-      addProject: () => set(state => ({
-        projects: [
-          ...state.projects,
-          {
-            id: crypto.randomUUID(),
-            name: '',
-            description: '',
-            link: '',
-            order: state.projects.length > 0
-              ? Math.max(...state.projects.map(p => p.order)) + 1
-              : 0,
-          },
-        ],
-      })),
-      updateProject: data => set(state => ({
-        projects: state.projects.map((item) => {
-          if (item.id === data?.id) {
-            if (data.order !== undefined) {
-              const itemWithSameOrder = state.projects.find(p => p.order === data.order)
-              if (itemWithSameOrder) {
-                itemWithSameOrder.order = item.order
-              }
-            }
-            return { ...item, ...data }
-          }
-          return item
-        }).sort((a, b) => a.order - b.order).map((item, index) => ({
-          ...item,
-          order: index,
+      addProject: () =>
+        set((state) => ({
+          projects: [
+            ...state.projects,
+            {
+              id: crypto.randomUUID(),
+              name: "",
+              description: "",
+              link: "",
+              order:
+                state.projects.length > 0
+                  ? Math.max(...state.projects.map((p) => p.order)) + 1
+                  : 0,
+            },
+          ],
         })),
-      })),
-      removeProject: id => set(state => ({
-        projects: state.projects
-          .filter(cert => cert.id !== id)
-          .map((cert, index) => ({
-            ...cert,
-            order: index,
-          })),
-      })),
+      updateProject: (data) =>
+        set((state) => ({
+          projects: updateOrdered(state.projects, data),
+        })),
+      removeProject: (id) =>
+        set((state) => ({
+          projects: removeOrdered(state.projects, id),
+        })),
     }),
     {
-      name: 'project-storage',
+      name: "project-storage",
       storage: createJSONStorage(() => localStorage),
     },
   ),
-)
+);
 
-export const useProjects = () => useProjectStore(state => state.projects)
+export const useProjects = () => useProjectStore((state) => state.projects);
 
 export const useProjectActions = () => ({
   addProject: useProjectStore((state) => state.addProject),
   updateProject: useProjectStore((state) => state.updateProject),
   removeProject: useProjectStore((state) => state.removeProject),
-})
+});

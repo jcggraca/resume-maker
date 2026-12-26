@@ -1,39 +1,42 @@
-import { Font } from '@react-pdf/renderer'
+import { Font } from "@react-pdf/renderer";
 
-export function registerFonts() {
+export function registerFonts(base = "") {
   Font.register({
-    family: 'Roboto',
+    family: "Roboto",
     fonts: [
-      { src: '/fonts/Roboto/Roboto-Regular.ttf' },
-      { src: '/fonts/Roboto/Roboto-Bold.ttf', fontWeight: 'bold' },
-      { src: '/fonts/Roboto/Roboto-Italic.ttf', fontStyle: 'italic' },
+      { src: `${base}/fonts/Roboto/Roboto-Regular.ttf` },
+      { src: `${base}/fonts/Roboto/Roboto-Bold.ttf`, fontWeight: "bold" },
+      { src: `${base}/fonts/Roboto/Roboto-Italic.ttf`, fontStyle: "italic" },
     ],
-  })
-
-  Font.register({
-    family: 'Inter',
-    fonts: [
-      { src: '/fonts/Inter/Inter-Regular.ttf' },
-      { src: '/fonts/Inter/Inter-Bold.ttf', fontWeight: 'bold' },
-      { src: '/fonts/Inter/Inter-Italic.ttf', fontStyle: 'italic' },
-    ],
-  })
+  });
 
   Font.register({
-    family: 'PT Serif',
+    family: "Inter",
     fonts: [
-      { src: '/fonts/PT_Serif/PT_Serif-Regular.ttf' },
-      { src: '/fonts/PT_Serif/PT_Serif-Bold.ttf', fontWeight: 'bold' },
-      { src: '/fonts/PT_Serif/PT_Serif-Italic.ttf', fontStyle: 'italic' },
+      { src: `${base}/fonts/Inter/Inter-Regular.ttf` },
+      { src: `${base}/fonts/Inter/Inter-Bold.ttf`, fontWeight: "bold" },
+      { src: `${base}/fonts/Inter/Inter-Italic.ttf`, fontStyle: "italic" },
     ],
-  })
+  });
 
   Font.register({
-    family: 'Arimo',
+    family: "PT Serif",
     fonts: [
-      { src: '/fonts/Arimo/Arimo-Regular.ttf' },
-      { src: '/fonts/Arimo/Arimo-Bold.ttf', fontWeight: 'bold' },
-      { src: '/fonts/Arimo/Arimo-Italic.ttf', fontStyle: 'italic' },
+      { src: `${base}/fonts/PT_Serif/PT_Serif-Regular.ttf` },
+      { src: `${base}/fonts/PT_Serif/PT_Serif-Bold.ttf`, fontWeight: "bold" },
+      {
+        src: `${base}/fonts/PT_Serif/PT_Serif-Italic.ttf`,
+        fontStyle: "italic",
+      },
     ],
-  })
+  });
+
+  Font.register({
+    family: "Arimo",
+    fonts: [
+      { src: `${base}/fonts/Arimo/Arimo-Regular.ttf` },
+      { src: `${base}/fonts/Arimo/Arimo-Bold.ttf`, fontWeight: "bold" },
+      { src: `${base}/fonts/Arimo/Arimo-Italic.ttf`, fontStyle: "italic" },
+    ],
+  });
 }

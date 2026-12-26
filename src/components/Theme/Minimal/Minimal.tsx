@@ -1,5 +1,5 @@
-import type { FC } from 'react'
-import type { TemplatesProps } from '../../../utils/types'
+import type { FC, ReactNode } from "react";
+import type { SectionId, TemplatesProps } from "../../../utils/types";
 import {
   Document,
   Link,
@@ -7,16 +7,13 @@ import {
   StyleSheet,
   Text,
   View,
-} from '@react-pdf/renderer'
-import { useCustomizationStore } from '../../../store/customizationStore'
-import { cleanUrl } from '../../../utils/form'
-
-const font = useCustomizationStore.getState().font
+} from "@react-pdf/renderer";
+import { cleanUrl, ensureProtocol, joinFilled } from "../../../utils/form";
+import Entries from "../Entries";
 
 const styles = StyleSheet.create({
   page: {
     padding: 30,
-    fontFamily: font,
     fontSize: 10,
   },
   header: {
@@ -24,7 +21,7 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 5,
   },
   jobTitle: {
@@ -32,64 +29,63 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   contactInfo: {
-    flexDirection: 'row',
+    flexDirection: "row",
     borderBottomWidth: 1,
-    borderBottomColor: '#000',
+    borderBottomColor: "#000",
     paddingBottom: 5,
     marginBottom: 5,
   },
-  contactItem: {
-    marginRight: 5,
-  },
   link: {
-    color: '#0000EE',
+    color: "#0000EE",
     marginRight: 5,
   },
   sectionTitle: {
-    textTransform: 'capitalize',
+    textTransform: "capitalize",
     fontSize: 12,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     borderBottomWidth: 1,
-    borderBottomColor: '#000',
+    borderBottomColor: "#000",
     marginTop: 10,
     marginBottom: 5,
   },
+  grow: {
+    flex: 1,
+    marginRight: 10,
+  },
   skillCategory: {
-    fontWeight: 'bold',
-    marginRight: 2,
+    fontWeight: "bold",
   },
   languageCategory: {
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginRight: 2,
   },
   skillsRow: {
-    flexDirection: 'row',
     marginBottom: 5,
   },
   languageRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   experienceItem: {
     marginBottom: 5,
   },
   experienceHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
     marginBottom: 5,
   },
   role: {
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   dateRange: {
-    fontStyle: 'italic',
+    fontStyle: "italic",
   },
   bulletPoint: {
-    flexDirection: 'row',
+    flexDirection: "row",
     marginBottom: 3,
   },
   bullet: {
     width: 10,
-    textAlign: 'center',
+    textAlign: "center",
   },
   bulletText: {
     flex: 1,
@@ -98,169 +94,250 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   certificationItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  projectItem: {
-    marginBottom: 2,
-  },
-  projectHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 5,
-  },
-  projectName: {
-    fontWeight: 'bold',
-  },
-  projectLink: {
-    color: '#0000EE',
+    flexDirection: "row",
+    justifyContent: "space-between",
   },
   skills: {
     fontSize: 10,
     maxWidth: 470,
   },
-})
+});
 
-const Minimal: FC<TemplatesProps> = ({ personalInfo, certifications, works, skills, languages, education, translations, hobbies, projects }) => {
-  return (
-    <Document>
-      <Page size="A4" style={styles.page}>
-        <View style={styles.header}>
-          <Text style={styles.name}>{personalInfo.name}</Text>
-          <Text style={styles.jobTitle}>{personalInfo.jobTitle}</Text>
-          <Text style={styles.contactInfo}>
-            {personalInfo.location && <Text style={styles.contactItem}>{personalInfo.location}</Text>}
-            {personalInfo.location && (personalInfo.email || personalInfo.website || personalInfo.github || personalInfo.linkedin) ? ' | ' : ''}
+const Minimal: FC<TemplatesProps> = ({
+  font,
+  language,
+  sections,
+  personalInfo,
+  certifications,
+  works,
+  skills,
+  languages,
+  education,
+  translations,
+  hobbies,
+  projects,
+}) => {
+  const contacts = [
+    { key: "location", label: personalInfo.location, href: "" },
+    { key: "phone", label: personalInfo.phone, href: "" },
+    {
+      key: "email",
+      label: personalInfo.email,
+      href: `mailto:${personalInfo.email}`,
+    },
+    {
+      key: "website",
+      label: cleanUrl(personalInfo.website),
+      href: ensureProtocol(personalInfo.website),
+    },
+    {
+      key: "github",
+      label: cleanUrl(personalInfo.github),
+      href: ensureProtocol(personalInfo.github),
+    },
+    {
+      key: "linkedin",
+      label: cleanUrl(personalInfo.linkedin),
+      href: ensureProtocol(personalInfo.linkedin),
+    },
+  ].filter((contact) => contact.label.trim());
 
-            {personalInfo.email && <Link href={`mailto:${personalInfo.email}`} style={styles.link}>{cleanUrl(personalInfo.email)}</Link>}
-            {personalInfo.email && (personalInfo.github || personalInfo.website || personalInfo.linkedin) ? ' | ' : ''}
-
-            {personalInfo.website && <Link href={personalInfo.website} style={styles.link}>{cleanUrl(personalInfo.website)}</Link>}
-            {personalInfo.website && (personalInfo.github || personalInfo.linkedin) ? ' | ' : ''}
-
-            {personalInfo.github && <Link href={personalInfo.github} style={styles.link}>{cleanUrl(personalInfo.github)}</Link>}
-            {personalInfo.github && personalInfo.linkedin ? ' | ' : ''}
-
-            {personalInfo.linkedin && <Link href={personalInfo.linkedin} style={styles.link}>{cleanUrl(personalInfo.linkedin)}</Link>}
-          </Text>
-
-          <Text>{personalInfo.summary}</Text>
-        </View>
-
-        {works.length > 0 && (
-          <View>
-            <Text style={styles.sectionTitle}>{translations.experience}</Text>
-            {works.map(work => (
-              <View key={work.id} style={styles.experienceItem}>
-                <View style={styles.experienceHeader}>
-                  <Text style={styles.role}>
-                    {work.company}
-                    ,
-                    {' '}
-                    {work.role}
-                  </Text>
-                  <Text style={styles.dateRange}>
-                    {work.startDate}
-                    {' '}
-                    –
-                    {' '}
-                    {work.currentlyWorking ? translations.present : work.endDate}
-                  </Text>
-                </View>
-                {work.points.map(point => (
+  const content: Record<SectionId, ReactNode> = {
+    works: (
+      <Entries
+        key="works"
+        title={
+          <Text style={styles.sectionTitle}>{translations.experience}</Text>
+        }
+        entries={works.map((work) => ({
+          key: work.id,
+          text: [
+            work.company,
+            work.role,
+            ...work.points.map((point) => point.description),
+          ],
+          node: (
+            <View style={styles.experienceItem}>
+              <View style={styles.experienceHeader}>
+                <Text style={[styles.role, styles.grow]}>
+                  {joinFilled([work.company, work.role, work.location], ", ")}
+                </Text>
+                <Text style={styles.dateRange}>
+                  {joinFilled(
+                    [
+                      work.startDate,
+                      work.currentlyWorking
+                        ? translations.present
+                        : work.endDate,
+                    ],
+                    " – ",
+                  )}
+                </Text>
+              </View>
+              {work.points
+                .filter((point) => point.description.trim())
+                .map((point) => (
                   <View key={point.id} style={styles.bulletPoint}>
                     <Text style={styles.bullet}>•</Text>
                     <Text style={styles.bulletText}>{point.description}</Text>
                   </View>
                 ))}
+            </View>
+          ),
+        }))}
+      />
+    ),
+    skills: (
+      <Entries
+        key="skills"
+        title={<Text style={styles.sectionTitle}>{translations.skills}</Text>}
+        entries={skills.map((skill) => ({
+          key: skill.id,
+          text: [skill.name + skill.description],
+          node: (
+            <Text style={styles.skillsRow}>
+              {skill.name && (
+                <Text style={styles.skillCategory}>{`${skill.name}: `}</Text>
+              )}
+              {skill.description}
+            </Text>
+          ),
+        }))}
+      />
+    ),
+    languages: (
+      <Entries
+        key="languages"
+        style={styles.certifications}
+        title={
+          <Text style={styles.sectionTitle}>{translations.languages}</Text>
+        }
+        entries={languages.map((language) => ({
+          key: language.id,
+          text: [language.name],
+          node: (
+            <View style={styles.languageRow}>
+              <Text style={styles.languageCategory}>{language.name}</Text>
+              <Text style={styles.skills}>
+                {language.level && `- ${language.level}`}
+              </Text>
+            </View>
+          ),
+        }))}
+      />
+    ),
+    education: (
+      <Entries
+        key="education"
+        style={styles.certifications}
+        title={
+          <Text style={styles.sectionTitle}>{translations.education}</Text>
+        }
+        entries={education.map((item) => ({
+          key: item.id,
+          text: [item.institution, item.degree],
+          node: (
+            <View>
+              <View style={styles.certificationItem}>
+                <Text style={styles.grow}>{item.institution}</Text>
+                <Text style={styles.dateRange}>{item.date}</Text>
               </View>
-            ))}
-          </View>
-        )}
-
-        {skills.length > 0 && (
-          <View>
-            <Text style={styles.sectionTitle}>{translations.skills}</Text>
-            {skills.map(skill => (
-              <View key={skill.id} style={styles.skillsRow}>
-                {skill.name && (
-                  <Text style={styles.skillCategory}>
-                    {skill.name}
-                    :
-                  </Text>
+              <Text>{item.degree}</Text>
+            </View>
+          ),
+        }))}
+      />
+    ),
+    certifications: (
+      <Entries
+        key="certifications"
+        style={styles.certifications}
+        title={
+          <Text style={styles.sectionTitle}>{translations.certifications}</Text>
+        }
+        entries={certifications.map((certification) => ({
+          key: certification.id,
+          text: [certification.name + certification.description],
+          node: (
+            <View style={styles.certificationItem}>
+              <Text style={styles.grow}>
+                {certification.name}
+                {certification.description && `, ${certification.description}`}
+              </Text>
+              <Text style={styles.dateRange}>{certification.date}</Text>
+            </View>
+          ),
+        }))}
+      />
+    ),
+    projects: (
+      <Entries
+        key="projects"
+        style={styles.certifications}
+        title={<Text style={styles.sectionTitle}>{translations.projects}</Text>}
+        entries={projects.map((project) => ({
+          key: project.id,
+          text: [project.name, project.description],
+          node: (
+            <View>
+              <View style={styles.certificationItem}>
+                <Text style={styles.grow}>{project.name}</Text>
+                {project.link && (
+                  <Link href={ensureProtocol(project.link)}>
+                    {cleanUrl(project.link)}
+                  </Link>
                 )}
-                <Text style={styles.skills}>{skill.description}</Text>
               </View>
-            ))}
-          </View>
-        )}
+              {project.description && <Text>{project.description}</Text>}
+            </View>
+          ),
+        }))}
+      />
+    ),
+    hobbies: hobbies.trim() && (
+      <Entries
+        key="hobbies"
+        style={styles.certifications}
+        title={<Text style={styles.sectionTitle}>{translations.hobbies}</Text>}
+        entries={[
+          { key: "hobbies", text: [hobbies], node: <Text>{hobbies}</Text> },
+        ]}
+      />
+    ),
+  };
 
-        {languages.length > 0 && (
-          <View style={styles.certifications}>
-            <Text style={styles.sectionTitle}>{translations.languages}</Text>
-            {languages.map(language => (
-              <View key={language.id} style={styles.languageRow}>
-                <Text style={styles.languageCategory}>{language.name}</Text>
-                <Text style={styles.skills}>{language.level && `- ${language.level}`}</Text>
-              </View>
+  return (
+    <Document
+      title={personalInfo.name}
+      author={personalInfo.name}
+      language={language}
+    >
+      <Page size="A4" style={[styles.page, { fontFamily: font }]}>
+        <View style={styles.header}>
+          <Text style={styles.name}>{personalInfo.name}</Text>
+          <Text style={styles.jobTitle}>{personalInfo.jobTitle}</Text>
+          <Text style={styles.contactInfo}>
+            {contacts.map((contact, index) => (
+              <Text key={contact.key}>
+                {index > 0 && " | "}
+                {contact.href ? (
+                  <Link href={contact.href} style={styles.link}>
+                    {contact.label}
+                  </Link>
+                ) : (
+                  contact.label
+                )}
+              </Text>
             ))}
-          </View>
-        )}
+          </Text>
 
-        {education.length > 0 && (
-          <View style={styles.certifications}>
-            <Text style={styles.sectionTitle}>{translations.education}</Text>
-            {education.map(item => (
-              <View key={item.id}>
-                <View style={styles.certificationItem}>
-                  <Text>{item.institution}</Text>
-                  <Text style={styles.dateRange}>{item.date}</Text>
-                </View>
-                <Text>{item.degree}</Text>
-              </View>
-            ))}
-          </View>
-        )}
+          <Text>{personalInfo.summary}</Text>
+        </View>
 
-        {certifications.length > 0 && (
-          <View style={styles.certifications}>
-            <Text style={styles.sectionTitle}>{translations.certifications}</Text>
-            {certifications.map(certification => (
-              <View key={certification.id} style={styles.certificationItem}>
-                <Text>
-                  {certification.name}
-                  {certification.description && `, ${certification.description}`}
-                </Text>
-                <Text style={styles.dateRange}>{certification.date}</Text>
-              </View>
-            ))}
-          </View>
-        )}
-
-        {projects.length > 0 && (
-          <View style={styles.certifications}>
-            <Text style={styles.sectionTitle}>{translations.projects}</Text>
-            {projects.map(project => (
-              <View key={project.id}>
-                <View style={styles.certificationItem}>
-                  <Text>{project.name}</Text>
-                  {project.link && <Link href={project.link}>{cleanUrl(project.link)}</Link>}
-                </View>
-                {project.description && <Text>{project.description}</Text>}
-              </View>
-            ))}
-          </View>
-        )}
-
-        {hobbies.length > 0 && (
-          <View style={styles.certifications}>
-            <Text style={styles.sectionTitle}>{translations.hobbies}</Text>
-            <Text>{hobbies}</Text>
-          </View>
-        )}
+        {sections.map((section) => content[section])}
       </Page>
     </Document>
-  )
-}
+  );
+};
 
-export default Minimal
+export default Minimal;

@@ -2,69 +2,63 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--control-height);
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid transparent;
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
   white-space: nowrap;
-  font-size: 0.875rem;
-  font-weight: 500;
-  outline: none;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-  padding: 0.5rem 1rem;
-  pointer-events: auto;
   cursor: pointer;
-  border: 1px solid var(--border-color);
-  text-transform: capitalize;
-
-  svg {
-    margin-right: 0.25rem;
-  }
+  transition: background-color var(--dur-micro) var(--ease-out);
 }
 
-.button:disabled {
-  opacity: 0.5;
-  pointer-events: none;
+.button svg {
+  flex-shrink: 0;
 }
 
-.buttonIcon {
-  padding: 0.3rem;
-  margin: 0.2rem;
+.button:active {
+  transform: translateY(1px);
+}
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  svg {
-    margin: 0;
-  }
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .buttonPrimary {
-  background-color: var(--primary-button);
-  color: var(--font-color);
+  border-color: var(--color-rule);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
 }
 
 .buttonPrimary:hover {
-  background-color: var(--primary-button-hover);
-  color: var(--font-color);
+  background: var(--color-paper-3);
 }
 
 .buttonSecondary {
-  background-color: var(--secondary-button);
-  color: var(--background);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .buttonSecondary:hover {
-  background-color: var(--secondary-button-hover);
-  color: var(--background);
+  background: var(--color-ink-2);
 }
 
 .buttonBorderless {
-  border: none;
-  background-color: var(--card);
-  color: var(--font-color);
+  background: transparent;
+  color: var(--color-ink-2);
 }
 
-.buttonBorderless:hover {
-  background-color: var(--secondary-button);
-  color: var(--background);
+.buttonBorderless:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--color-paper-3);
+}
+
+.buttonIcon {
+  width: var(--control-height);
+  padding: 0;
 }

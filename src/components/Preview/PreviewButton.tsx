@@ -1,38 +1,46 @@
-import { lazy, Suspense, useCallback, useState } from 'react'
-import messages from '../../i18n/messages'
-import { useFormatMessage } from '../../i18n/useFormatMessage'
-import Button from '../ui/Button/Button'
+import { lazy, useState, useTransition } from "react";
+import messages from "../../i18n/messages";
+import { useFormatMessage } from "../../i18n/useFormatMessage";
+import { useIsWide } from "../../utils/useMediaQuery";
+import Button from "../ui/Button/Button";
 
-const loadPreview = () => import('./Preview');
+const loadPreview = () => import("./Preview");
 const LazyPreview = lazy(loadPreview);
 
 export default function PreviewButton() {
-  const t = useFormatMessage()
-  const [isModalOpen, setIsModalOpen] = useState(false)
+  const t = useFormatMessage();
+  const isWide = useIsWide();
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const toggleModal = useCallback((state: boolean) => () => {
-    setIsModalOpen(state);
-  }, [])
+  const [isLoading, startLoading] = useTransition();
+
+  const handleOpen = () => {
+    startLoading(() => setIsModalOpen(true));
+  };
 
   const handleMouseEnter = () => {
-    loadPreview()
-  }
+    loadPreview();
+  };
+
+  if (isWide) return null;
 
   return (
     <section id="preview">
-      <Button variant="secondary" onClick={toggleModal(true)}
-        onMouseEnter={handleMouseEnter}>
-        {t(messages.previewResume)}
+      <Button
+        variant="secondary"
+        onClick={handleOpen}
+        onMouseEnter={handleMouseEnter}
+        aria-disabled={isLoading}
+      >
+        {t(isLoading ? messages.loading : messages.previewResume)}
       </Button>
 
       {isModalOpen && (
-        <Suspense fallback={<div className="loader">Loading...</div>}>
-          <LazyPreview 
-            isOpen={isModalOpen} 
-            onClose={toggleModal(false)} 
-          />
-        </Suspense>
+        <LazyPreview
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+        />
       )}
     </section>
-  )
+  );
 }

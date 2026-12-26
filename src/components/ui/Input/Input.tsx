@@ -1,29 +1,31 @@
-import type { InputHTMLAttributes, Ref } from 'react'
-import styles from './Input.module.css'
+import type { InputHTMLAttributes } from "react";
+import styles from "./Input.module.css";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-  name: string
-  label?: string
-  error?: string
-  ref?: Ref<HTMLInputElement>
+  name: string;
+  label?: string;
 }
 
-export default function Input({ name, label, value, onChange, error, ref, ...rest }: InputProps) {
+export default function Input({
+  name,
+  label,
+  value,
+  onChange,
+  ...rest
+}: InputProps) {
   return (
     <div className={styles.root}>
       <label htmlFor={name} className={styles.label}>
         {label}
       </label>
       <input
-        ref={ref}
         id={name}
         name={name}
-        value={value ?? ''}
+        value={value ?? ""}
         onChange={onChange}
         className={styles.input}
         {...rest}
       />
-      {error && <p className="errorMessage">{error}</p>}
     </div>
-  )
+  );
 }

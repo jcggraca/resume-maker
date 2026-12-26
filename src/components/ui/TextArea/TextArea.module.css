@@ -1,24 +1,44 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2xs);
   width: 100%;
+  min-width: 0;
 }
 
 .label {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.25rem;
-  text-transform: capitalize;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.label::first-letter {
+  text-transform: uppercase;
 }
 
 .textArea {
-  padding: 8px;
-  border: 1px solid #e2e2e2;
-  font-size: 16px;
-  transition: border-color 0.3s ease-in-out;
+  width: 100%;
+  min-height: 5rem;
+  padding: var(--space-xs) var(--space-sm);
+  line-height: 1.5;
+  resize: vertical;
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  outline: 2px solid transparent;
+  outline-offset: -3px;
 }
 
-.textArea:focus {
-  outline: none;
+.textArea::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.textArea:hover {
+  background: var(--color-paper-2);
+}
+
+.textArea:focus-visible {
+  outline-color: var(--color-accent);
 }

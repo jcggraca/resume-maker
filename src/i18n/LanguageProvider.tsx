@@ -1,32 +1,25 @@
-import type { FC } from 'react'
-import type { Locale } from '../utils/types'
-import { useEffect } from 'react'
-import { IntlProvider } from 'react-intl'
-import { useLocale } from '../store/settingStore'
-import en from './en.json'
-import pt from './pt.json'
+import type { FC } from "react";
+import { useEffect } from "react";
+import { IntlProvider } from "react-intl";
+import { useLocale } from "../store/settingStore";
+import { locales } from "./locales";
 
 interface LanguageProviderProps {
-  children: React.ReactNode
-}
-
-const messages: Record<Locale, typeof en> = {
-  en,
-  pt,
+  children: React.ReactNode;
 }
 
 const LanguageProvider: FC<LanguageProviderProps> = ({ children }) => {
-  const locale = useLocale()
+  const locale = useLocale();
 
   useEffect(() => {
-    document.documentElement.lang = locale
-  }, [locale])
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   return (
-    <IntlProvider locale={locale} messages={messages[locale]}>
+    <IntlProvider locale={locale} messages={locales[locale]}>
       {children}
     </IntlProvider>
-  )
-}
+  );
+};
 
-export default LanguageProvider
+export default LanguageProvider;

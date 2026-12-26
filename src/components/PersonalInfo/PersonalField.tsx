@@ -1,13 +1,13 @@
-import type { PersonalInfo } from '../../utils/types'
-import { usePersonalStore } from '../../store/personalStore'
-import Input from '../ui/Input/Input'
+import type { PersonalInfo } from "../../utils/types";
+import { usePersonalStore } from "../../store/personalStore";
+import Input from "../ui/Input/Input";
 
 interface PersonalFieldProps {
-  field: keyof PersonalInfo
-  label: string
-  name: string
-  placeholder?: string
-  type?: string
+  field: keyof PersonalInfo;
+  label: string;
+  name: string;
+  placeholder?: string;
+  type?: string;
 }
 
 export default function PersonalField({
@@ -15,14 +15,14 @@ export default function PersonalField({
   label,
   name,
   placeholder,
-  type = 'text',
+  type = "text",
 }: PersonalFieldProps) {
-  const value = usePersonalStore((state) => state[field])
-  const setPersonalInfo = usePersonalStore((state) => state.setPersonalInfo)
+  const value = usePersonalStore((state) => state[field]);
+  const setPersonalInfo = usePersonalStore((state) => state.setPersonalInfo);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPersonalInfo({ [field]: e.target.value })
-  }
+    setPersonalInfo({ [field]: e.target.value });
+  };
 
   return (
     <Input
@@ -33,5 +33,5 @@ export default function PersonalField({
       type={type}
       placeholder={placeholder}
     />
-  )
+  );
 }

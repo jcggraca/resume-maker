@@ -1,10 +1,10 @@
-import messages from '../../i18n/messages'
-import { useFormatMessage } from '../../i18n/useFormatMessage'
-import PersonalField from './PersonalField'
-import SummaryField from './SummaryField'
+import messages from "../../i18n/messages";
+import { useFormatMessage } from "../../i18n/useFormatMessage";
+import PersonalField from "./PersonalField";
+import SummaryField from "./SummaryField";
 
 export default function PersonalInfo() {
-  const t = useFormatMessage()
+  const t = useFormatMessage();
 
   return (
     <section id="personal" className="section">
@@ -65,9 +65,9 @@ export default function PersonalInfo() {
 
       <SummaryField
         title={t(messages.summary)}
-        placeholder="Software Engineer with X years of experience..."
+        placeholder="Software Engineer with X years of experience…"
         label={t(messages.professionalSummary)}
       />
     </section>
-  )
+  );
 }
