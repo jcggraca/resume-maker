@@ -119,11 +119,11 @@ describe.each(templates)("%s template", (template) => {
   });
 });
 
-describe("margin template", () => {
+describe.each(["Margin", "Banner"])("%s template text", (template) => {
   it("never breaks names, addresses or links with a hyphen", async () => {
     const email = "maria.francisca.vasconcelos.albuquerque@example-company.com";
     const resume = normalizeResume({
-      template: "Margin",
+      template,
       personalInfo: {
         name: "Maria Francisca de Vasconcelos Albuquerque",
         email,

@@ -11,7 +11,7 @@
   padding: var(--space-md);
   border: 0;
   background: transparent;
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 .overlay::backdrop {
@@ -21,7 +21,11 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  background: var(--color-scrim);
+  background: #0d0d0d80;
+}
+
+:global([data-theme="dark"]) .backdrop {
+  background: #020202b2;
 }
 
 .modal {
@@ -35,12 +39,16 @@
   max-height: 60rem;
   padding: var(--space-md);
   border-radius: var(--radius-card);
-  background: var(--color-paper);
-  box-shadow: var(--shadow-card);
-  animation: settle var(--dur-short) var(--ease-out);
+  background: var(--color-background);
+  box-shadow: 0 20px 40px #16161629;
+  animation: fade-in 220ms var(--ease-out);
 }
 
-@keyframes settle {
+:global([data-theme="dark"]) .modal {
+  box-shadow: none;
+}
+
+@keyframes fade-in {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -58,12 +66,12 @@
   border: 0;
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--color-ink);
+  color: var(--color-text);
   cursor: pointer;
 }
 
 .closeButton:hover {
-  background: var(--color-paper-3);
+  background: var(--color-surface-strong);
 }
 
 .closeButton:active {

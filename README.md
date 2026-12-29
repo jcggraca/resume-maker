@@ -6,14 +6,14 @@ Create a professional resume quickly and easily with our Resume Maker app. Fill 
 
 ## Features
 
-- **Live preview** beside the form, with a page count and a larger view with zoom
-- **Three templates** (Standard, Minimal and Margin) and four fonts
-- **Sections in the order you choose**
-- **Several resumes**, which you can duplicate to adapt one to a job
-- **Private**: no account needed, and resumes stay in your browser
-- **Backups** you can export and import to protect your resumes or move them to another device
+- Preview beside the form, with a larger view and zoom
+- Four templates: Standard, Minimal, Margin and Banner
+- Four fonts and a custom section order
+- More than one resume at a time
+- No account, everything is saved in your browser
+- Export and import backups
 
-![Resume Maker with the form on the left and the live preview on the right](./screenshot.png)
+![Resume Maker screenshot](./screenshot.png)
 
 ## Getting Started
 

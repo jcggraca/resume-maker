@@ -19,3 +19,6 @@ export const entryName = (name: string, kind: string, order: number): string =>
 export function joinFilled(values: string[], separator: string): string {
   return values.filter((value) => value.trim()).join(separator);
 }
+
+export const keepWhole = (word: string) =>
+  word.length > 40 ? (word.match(/.{1,10}/gu) ?? [word]) : [word];

@@ -7,7 +7,7 @@
 }
 
 .label {
-  color: var(--color-ink-2);
+  color: var(--color-text-secondary);
   font-size: var(--text-sm);
   line-height: 1.4;
 }
@@ -22,10 +22,10 @@
   padding: var(--space-xs) var(--space-sm);
   line-height: 1.5;
   resize: vertical;
-  border: var(--rule-hair) solid var(--color-muted);
+  border: 1px solid var(--color-muted);
   border-radius: var(--radius-control);
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-background);
+  color: var(--color-text);
   outline: 2px solid transparent;
   outline-offset: -3px;
 }
@@ -36,7 +36,7 @@
 }
 
 .textArea:hover {
-  background: var(--color-paper-2);
+  background: var(--color-surface);
 }
 
 .textArea:focus-visible {

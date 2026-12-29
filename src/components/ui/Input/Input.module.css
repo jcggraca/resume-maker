@@ -7,7 +7,7 @@
 }
 
 .label {
-  color: var(--color-ink-2);
+  color: var(--color-text-secondary);
   font-size: var(--text-sm);
   line-height: 1.4;
 }
@@ -20,10 +20,10 @@
   width: 100%;
   height: var(--control-height);
   padding: 0 var(--space-sm);
-  border: var(--rule-hair) solid var(--color-muted);
+  border: 1px solid var(--color-muted);
   border-radius: var(--radius-control);
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-background);
+  color: var(--color-text);
   outline: 2px solid transparent;
   outline-offset: -3px;
 }
@@ -34,7 +34,7 @@
 }
 
 .input:hover:not(:disabled) {
-  background: var(--color-paper-2);
+  background: var(--color-surface);
 }
 
 .input:focus-visible {

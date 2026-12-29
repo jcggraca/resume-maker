@@ -5,14 +5,14 @@
   gap: var(--space-xs);
   min-height: var(--control-height);
   padding: 0 var(--space-md);
-  border: var(--rule-hair) solid transparent;
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out);
+  transition: background-color 120ms var(--ease-out);
 }
 
 .button svg {
@@ -31,31 +31,31 @@
 }
 
 .buttonPrimary {
-  border-color: var(--color-rule);
-  background: var(--color-paper-2);
-  color: var(--color-ink);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .buttonPrimary:hover {
-  background: var(--color-paper-3);
+  background: var(--color-surface-strong);
 }
 
 .buttonSecondary {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-text);
+  color: var(--color-background);
 }
 
 .buttonSecondary:hover {
-  background: var(--color-ink-2);
+  background: var(--color-text-secondary);
 }
 
 .buttonBorderless {
   background: transparent;
-  color: var(--color-ink-2);
+  color: var(--color-text-secondary);
 }
 
 .buttonBorderless:hover:not(:disabled, [aria-disabled="true"]) {
-  background: var(--color-paper-3);
+  background: var(--color-surface-strong);
 }
 
 .buttonIcon {

@@ -1,9 +1,9 @@
 .root {
   position: sticky;
-  top: var(--bar-height);
-  z-index: var(--z-sticky);
-  background: var(--color-paper);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
+  top: var(--header-height);
+  z-index: 200;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .list {
@@ -33,7 +33,7 @@
 }
 
 .link:hover {
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 .link:focus-visible {
@@ -43,7 +43,7 @@
 .isActive,
 .isActive:hover {
   background: var(--color-accent-soft);
-  color: var(--color-accent-soft-ink);
+  color: var(--color-accent-soft-text);
 }
 
 @media (min-width: 90rem) {

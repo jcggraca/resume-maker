@@ -1,11 +1,11 @@
 .panel {
   position: sticky;
-  top: calc(var(--bar-height) + var(--index-height));
+  top: calc(var(--header-height) + var(--nav-height));
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
   align-self: start;
-  height: calc(100dvh - var(--bar-height) - var(--index-height));
+  height: calc(100dvh - var(--header-height) - var(--nav-height));
   padding-block: var(--space-lg);
 }
 
@@ -44,7 +44,7 @@
   padding: var(--space-md);
   overflow: auto;
   border-radius: var(--radius-card);
-  background: var(--color-paper-3);
+  background: var(--color-surface-strong);
 }
 
 .pages {
@@ -55,6 +55,6 @@
 
 .pages canvas {
   width: 100%;
-  border: var(--rule-hair) solid var(--color-rule);
+  border: 1px solid var(--color-border);
   background: var(--color-sheet);
 }

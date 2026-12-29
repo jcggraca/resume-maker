@@ -4,10 +4,10 @@
   margin-top: var(--space-lg);
   padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-card);
-  background: var(--color-paper-2);
+  background: var(--color-surface);
   font-size: var(--text-sm);
   scroll-margin-top: calc(
-    var(--bar-height) + var(--index-height) + var(--space-md)
+    var(--header-height) + var(--nav-height) + var(--space-md)
   );
 }
 
@@ -26,14 +26,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
-}
-
-.example {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-sm);
 }
 
 .summary {

@@ -1,5 +1,6 @@
 import type { Locale, ResumeDocument } from "./types";
 import { pdf } from "@react-pdf/renderer";
+import Banner from "../components/Theme/Banner/Banner";
 import Margin from "../components/Theme/Margin/Margin";
 import Minimal from "../components/Theme/Minimal/Minimal";
 import Standard from "../components/Theme/Standard/Standard";
@@ -9,6 +10,7 @@ const templates: Record<string, typeof Standard> = {
   Standard,
   Minimal,
   Margin,
+  Banner,
 };
 
 export function createResumeElement(

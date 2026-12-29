@@ -4,6 +4,7 @@ export const TEMPLATES = [
   { name: "Standard" },
   { name: "Minimal" },
   { name: "Margin" },
+  { name: "Banner" },
 ];
 
 export const FONTS = [

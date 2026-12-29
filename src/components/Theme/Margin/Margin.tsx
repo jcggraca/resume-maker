@@ -8,7 +8,12 @@ import {
   Text,
   View,
 } from "@react-pdf/renderer";
-import { cleanUrl, ensureProtocol, joinFilled } from "../../../utils/form";
+import {
+  cleanUrl,
+  ensureProtocol,
+  joinFilled,
+  keepWhole,
+} from "../../../utils/form";
 import Entries from "../Entries";
 
 const INK = "#141414";
@@ -17,9 +22,6 @@ const INK_SOFT = "#555555";
 const MARGIN = 126;
 
 const MAX_HALF_LINE = 34;
-
-const keepWhole = (word: string) =>
-  word.length > 40 ? (word.match(/.{1,10}/gu) ?? [word]) : [word];
 
 const styles = StyleSheet.create({
   page: {
